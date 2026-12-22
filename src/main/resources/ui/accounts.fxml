@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ui.controller.AccountsController" styleClass="app-shell" prefWidth="1000" prefHeight="660">
+    <top>
+        <HBox styleClass="navigation" alignment="CENTER_LEFT" spacing="12">
+            <Label text="L" styleClass="brand-mark"/>
+            <Label text="Ledger" styleClass="brand-name"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="LOCAL BANKING SIMULATOR" styleClass="nav-caption"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="22" styleClass="page">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="OVERVIEW" styleClass="eyebrow"/>
+                    <Label text="Your accounts" styleClass="page-title"/>
+                    <Label text="Manage your accounts and review their balances." styleClass="muted"/>
+                </VBox>
+                <Button text="+  New account" onAction="#addAccount" styleClass="primary-button"/>
+            </HBox>
+            <HBox spacing="16">
+                <VBox styleClass="summary-card" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="Total balance" styleClass="muted"/>
+                    <Label fx:id="totalBalance" styleClass="summary-value"/>
+                </VBox>
+                <VBox styleClass="summary-card" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="Active accounts" styleClass="muted"/>
+                    <Label fx:id="accountCount" styleClass="summary-value"/>
+                </VBox>
+            </HBox>
+            <VBox styleClass="list-panel" spacing="12" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Accounts" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Select an account to see its transactions" styleClass="muted"/>
+                </HBox>
+                <ListView fx:id="accountListView" VBox.vgrow="ALWAYS" prefHeight="240" styleClass="ledger-list"/>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="deleteAccountButton" text="Delete account" onAction="#deleteSelectedAccount" styleClass="secondary-button"/>
+                    <Button fx:id="openAccountButton" text="Open account  →" onAction="#openSelectedAccount" styleClass="primary-button"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT"><Label text="Demo ledger · Stored locally as JSON" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label text="JavaFX  /  Java" styleClass="muted"/></HBox>
+    </bottom>
+</BorderPane>

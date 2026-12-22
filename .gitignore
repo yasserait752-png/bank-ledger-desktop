@@ -1,0 +1,10 @@
+/target/
+/data/
+/bankdata/
+/bankdata_p5/
+/testdata/
+/.idea/
+/.vscode/
+*.iml
+.DS_Store
+*.log
